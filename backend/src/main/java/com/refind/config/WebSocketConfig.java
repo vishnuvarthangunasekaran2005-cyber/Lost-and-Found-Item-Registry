@@ -37,8 +37,12 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
+        String[] patterns = java.util.stream.Stream.concat(
+                Arrays.stream(allowedOrigins),
+                java.util.stream.Stream.of("https://*.onrender.com", "https://*.vercel.app")
+        ).toArray(String[]::new);
         registry.addEndpoint("/ws")
-                .setAllowedOrigins(allowedOrigins)
+                .setAllowedOriginPatterns(patterns)
                 .withSockJS();
     }
 
