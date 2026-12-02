@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #172033;
+    background-color: #FAF9F6;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  .dark body {
+    color: #E2E8F0;
+    background-color: #0B0E14;
+  }
+
+  /* Guarantee all dark-mode text remains crisp and readable */
+  .dark .text-\[\#172033\] {
+    color: #F8FAFC !important;
+  }
+  .dark .text-slate-600 {
+    color: #CBD5E1 !important;
+  }
+  .dark .text-slate-500 {
+    color: #94A3B8 !important;
+  }
+  .dark .bg-white {
+    background-color: #111622;
+  }
+  .dark .bg-slate-50,
+  .dark .bg-slate-50\/60,
+  .dark .bg-slate-50\/70,
+  .dark .bg-\[\#FAF9F6\],
+  .dark .bg-\[\#FAF9F6\]\/50,
+  .dark .bg-\[\#FAF9F6\]\/60 {
+    background-color: #0D111A;
+  }
+  .dark .border-slate-100,
+  .dark .border-slate-200,
+  .dark .border-slate-200\/70,
+  .dark .border-slate-200\/80 {
+    border-color: #1E293B;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
